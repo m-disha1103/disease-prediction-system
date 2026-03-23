@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthSense AI - Early Disease Diagnosis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="AI-Powered Disease Prediction System for early diagnosis.">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">♥️</span>
+                <h1>HealthSense AI</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-target="diabetes-pred">
+                    <span class="icon">🩸</span> Diabetes Risk
+                </button>
+                <button class="nav-btn" data-target="heart-pred">
+                    <span class="icon">❤️</span> Heart Risk
+                </button>
+                <button class="nav-btn" data-target="period-tracker">
+                    <span class="icon">🌸</span> Cycle Tracker
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Powered by Machine Learning</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-nav">
+                <h2>Disease Prediction System</h2>
+                <div class="profile-area">
+                    <span class="status-indicator"></span> System Online
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <div class="welcome-banner">
+                    <div class="banner-content">
+                        <h2>Early Diagnosis Saves Lives</h2>
+                        <p>Leverage the power of machine learning to assess your risk for various conditions instantly.</p>
+                        <button class="btn primary-btn" onclick="document.querySelector('[data-target=\'diabetes-pred\']').click()">Start Assessment</button>
+                    </div>
+                    <div class="banner-image">
+                        <div class="pulse-ring"></div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Supported Models</h3>
+                        <p class="stat-value">3</p>
+                        <p class="stat-desc">Diabetes, Heart & Cycle Tracker</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Model Accuracy</h3>
+                        <p class="stat-value">92%</p>
+                        <p class="stat-desc">Average confidence level</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Response Time</h3>
+                        <p class="stat-value">&lt;1s</p>
+                        <p class="stat-desc">Real-time predictions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diabetes Prediction View -->
+            <section id="diabetes-pred" class="view-section">
+                <div class="form-card">
+                    <div class="card-header">
+                        <h2>Diabetes Risk Assessment</h2>
+                        <p>Enter your health vitals below to evaluate your risk of diabetes.</p>
+                    </div>
+                    
+                    <form id="diabetes-form" class="prediction-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="pregnancies">Pregnancies</label>
+                                <input type="number" id="pregnancies" required placeholder="e.g. 0" min="0" step="1">
+                            </div>
+                            <div class="input-group">
+                                <label for="glucose">Glucose Level</label>
+                                <input type="number" id="glucose" required placeholder="e.g. 120" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="bloodpressure">Blood Pressure</label>
+                                <input type="number" id="bloodpressure" required placeholder="e.g. 70" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="skinthickness">Skin Thickness</label>
+                                <input type="number" id="skinthickness" required placeholder="e.g. 20" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="insulin">Insulin Level</label>
+                                <input type="number" id="insulin" required placeholder="e.g. 80" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="bmi">BMI</label>
+                                <input type="number" id="bmi" required placeholder="e.g. 25.5" step="0.1" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="dpf">Diabetes Pedigree</label>
+                                <input type="number" id="dpf" required placeholder="e.g. 0.5" step="0.01" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="age-diab">Age</label>
+                                <input type="number" id="age-diab" required placeholder="e.g. 45" min="0" step="1">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary-btn submit-btn">
+                            <span class="btn-text">Predict Risk</span>
+                            <div class="loader hidden"></div>
+                        </button>
+                    </form>
+
+                    <div id="diabetes-result" class="result-container hidden">
+                        <!-- Result injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Heart Disease Prediction View -->
+            <section id="heart-pred" class="view-section">
+                <div class="form-card">
+                    <div class="card-header">
+                        <h2>Heart Disease Risk Assessment</h2>
+                        <p>Evaluate your cardiovascular health based on clinical parameters.</p>
+                    </div>
+                    
+                    <form id="heart-form" class="prediction-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="age-heart">Age</label>
+                                <input type="number" id="age-heart" required placeholder="e.g. 50" min="0" step="1">
+                            </div>
+                            <div class="input-group">
+                                <label for="sex">Sex</label>
+                                <select id="sex" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="1">Male</option>
+                                    <option value="0">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="chest_pain_type">Chest Pain Type</label>
+                                <select id="chest_pain_type" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="0">Typical Angina (0)</option>
+                                    <option value="1">Atypical Angina (1)</option>
+                                    <option value="2">Non-anginal Pain (2)</option>
+                                    <option value="3">Asymptomatic (3)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="resting_bp">Resting Blood Pressure</label>
+                                <input type="number" id="resting_bp" required placeholder="e.g. 130" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="cholesterol">Cholesterol</label>
+                                <input type="number" id="cholesterol" required placeholder="e.g. 200" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="fasting_bs">Fasting Blood Sugar > 120 mg/dl</label>
+                                <select id="fasting_bs" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="1">Yes (1)</option>
+                                    <option value="0">No (0)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="resting_ecg">Resting ECG</label>
+                                <select id="resting_ecg" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="0">Normal (0)</option>
+                                    <option value="1">ST-T Wave Abnormality (1)</option>
+                                    <option value="2">Left Ventricular Hypertrophy (2)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="max_hr">Max Heart Rate Achieved</label>
+                                <input type="number" id="max_hr" required placeholder="e.g. 150" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="exercise_angina">Exercise Induced Angina</label>
+                                <select id="exercise_angina" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="1">Yes (1)</option>
+                                    <option value="0">No (0)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="oldpeak">Oldpeak</label>
+                                <input type="number" id="oldpeak" required placeholder="e.g. 1.0" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="st_slope">ST Slope</label>
+                                <select id="st_slope" required>
+                                    <option value="" disabled selected>Select...</option>
+                                    <option value="0">Upsloping (0)</option>
+                                    <option value="1">Flat (1)</option>
+                                    <option value="2">Downsloping (2)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary-btn submit-btn">
+                            <span class="btn-text">Predict Risk</span>
+                            <div class="loader hidden"></div>
+                        </button>
+                    </form>
+
+                    <div id="heart-result" class="result-container hidden">
+                        <!-- Result injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Period Tracker View -->
+            <section id="period-tracker" class="view-section">
+                <div class="form-card">
+                    <div class="card-header">
+                        <h2>Period Cycle Tracker</h2>
+                        <p>Calculate your upcoming cycles and ovulation windows.</p>
+                    </div>
+                    
+                    <form id="period-form" class="prediction-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="last_period_date">Last Period Start Date</label>
+                                <input type="date" id="last_period_date" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="cycle_length">Average Cycle Length (days)</label>
+                                <input type="number" id="cycle_length" value="28" min="20" max="45" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="period_duration">Average Period Duration (days)</label>
+                                <input type="number" id="period_duration" value="5" min="2" max="10" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary-btn submit-btn" style="margin-top: 10px;">
+                            <span class="btn-text">Predict Cycle</span>
+                            <div class="loader hidden"></div>
+                        </button>
+                    </form>
+
+                    <div id="period-result" class="result-container hidden">
+                        <!-- Result injected by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
