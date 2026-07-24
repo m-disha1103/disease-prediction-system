@@ -1,19 +1,19 @@
-# HealthSense AI - Early Disease Diagnosis System 🩸❤️
+# HealthSense AI - Early Disease Diagnosis System 
 
 A machine learning-powered web application for early diagnosis and risk assessment of Diabetes and Heart Disease. 
 
-## 🌟 Key Features
+##  Key Features
 - **Machine Learning Models**: Employs `scikit-learn` Random Forest Classifiers for robust and accurate predictions.
 - **FastAPI Backend**: A high-performance, asynchronous REST API to serve predictions instantly.
 - **Premium UI**: Advanced, modern interface featuring smooth animations, dynamic glassmorphism, and a meticulously crafted dark theme using vanilla HTML, CSS, and JS.
 - **Real-Time Confidence Scoring**: Provides AI confidence percentage for each diagnosis.
 
-## 🛠️ Technology Stack
+##  Technology Stack
 - **Backend:** Python, FastAPI, Uvicorn, scikit-learn, joblib
 - **Frontend:** HTML5, CSS3, JavaScript (Vanilla)
 - **Data:** Synthetic generated health data using make_classification (for prototyping and demonstration)
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Requirements
 Ensure you have **Python 3.11+** installed on your system.
@@ -40,7 +40,7 @@ uvicorn app:app --reload
 
 Then, visit [http://127.0.0.1:8000](http://127.0.0.1:8000) in your web browser.
 
-## 📁 Project Structure
+##  Project Structure
 ```text
 disease prediction system/
 │
